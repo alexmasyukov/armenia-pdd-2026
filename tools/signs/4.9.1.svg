@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<circle cx="120" cy="120" r="118" fill="#FFFFFF" stroke="#A8A8AD" stroke-width="2.5"/>
+<circle cx="120" cy="120" r="110" fill="#234795"/>
+<clipPath id="tyre"><path d="M 80.00,36.00 L 134.00,41.00 A 35.00,79.00 0 0 1 134.00,199.00 L 80.00,204.00 A 38.00,84.00 0 0 1 80.00,36.00 Z"/></clipPath>
+<path d="M 80.00,36.00 L 134.00,41.00 A 35.00,79.00 0 0 1 134.00,199.00 L 80.00,204.00 A 38.00,84.00 0 0 1 80.00,36.00 Z" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="4.5" stroke-linejoin="round"/>
+<g clip-path="url(#tyre)" fill="none" stroke="#0C0C0E" stroke-linecap="round">
+<path d="M 86.42,203.45 L 84.20,203.64 L 81.99,203.56 L 79.78,203.18 L 77.59,202.52 L 75.42,201.58 L 73.27,200.35 L 71.17,198.85 L 69.10,197.08 L 67.09,195.05 L 65.13,192.75 L 63.24,190.21 L 61.42,187.43 L 59.67,184.41 L 58.01,181.18 L 56.43,177.73 L 54.95,174.09 L 53.57,170.26 L 52.29,166.26 L 51.12,162.10 L 50.07,157.79 L 49.12,153.36 L 48.30,148.81 L 47.60,144.16 L 47.02,139.43 L 46.57,134.63 L 46.25,129.78 L 46.05,124.90 L 45.99,120.00 L 46.05,115.10 L 46.25,110.22 L 46.57,105.37 L 47.02,100.57 L 47.60,95.84 L 48.30,91.19 L 49.12,86.64 L 50.07,82.21 L 51.12,77.90 L 52.29,73.74 L 53.57,69.74 L 54.95,65.91 L 56.43,62.27 L 58.01,58.82 L 59.67,55.59 L 61.42,52.57 L 63.24,49.79 L 65.13,47.25 L 67.09,44.95 L 69.10,42.92 L 71.17,41.15 L 73.27,39.65 L 75.42,38.42 L 77.59,37.48 L 79.78,36.82 L 81.99,36.44 L 84.20,36.36 L 86.42,36.55" stroke-width="5" stroke-dasharray="8 6"/>
+<path d="M 132.68,199.16 L 130.62,199.35 L 128.55,199.26 L 126.50,198.90 L 124.45,198.28 L 122.43,197.38 L 120.43,196.22 L 118.47,194.80 L 116.54,193.12 L 114.67,191.19 L 112.84,189.01 L 111.08,186.60 L 109.38,183.96 L 107.76,181.10 L 106.21,178.03 L 104.74,174.76 L 103.36,171.31 L 102.07,167.67 L 100.88,163.88 L 99.79,159.93 L 98.81,155.85 L 97.93,151.64 L 97.16,147.33 L 96.51,142.92 L 95.97,138.43 L 95.55,133.88 L 95.25,129.28 L 95.07,124.65 L 95.01,120.00 L 95.07,115.35 L 95.25,110.72 L 95.55,106.12 L 95.97,101.57 L 96.51,97.08 L 97.16,92.67 L 97.93,88.36 L 98.81,84.15 L 99.79,80.07 L 100.88,76.12 L 102.07,72.33 L 103.36,68.69 L 104.74,65.24 L 106.21,61.97 L 107.76,58.90 L 109.38,56.04 L 111.08,53.40 L 112.84,50.99 L 114.67,48.81 L 116.54,46.88 L 118.47,45.20 L 120.43,43.78 L 122.43,42.62 L 124.45,41.72 L 126.50,41.10 L 128.55,40.74 L 130.62,40.65 L 132.68,40.84" stroke-width="5" stroke-dasharray="8 6"/>
+<path d="M 81.14,203.45 L 96.76,198.23" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 65.71,193.46 L 96.76,198.23" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 65.71,193.46 L 83.12,181.64" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 53.54,170.18 L 83.12,181.64" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 53.54,170.18 L 73.81,153.89" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 46.86,137.80 L 73.81,153.89" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 46.86,137.80 L 70.50,120.00" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 46.86,102.20 L 70.50,120.00" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 46.86,102.20 L 73.81,86.11" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 53.54,69.82 L 73.81,86.11" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 53.54,69.82 L 83.12,58.36" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 65.71,46.54 L 83.12,58.36" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 65.71,46.54 L 96.76,41.77" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 81.14,36.55 L 96.76,41.77" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 96.76,198.23 L 127.76,199.16" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 96.76,198.23 L 113.38,189.69" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 83.12,181.64 L 113.38,189.69" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 83.12,181.64 L 102.05,167.60" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 73.81,153.89 L 102.05,167.60" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 73.81,153.89 L 95.82,136.88" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 70.50,120.00 L 95.82,136.88" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 70.50,120.00 L 95.82,103.12" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 73.81,86.11 L 95.82,103.12" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 73.81,86.11 L 102.05,72.40" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 83.12,58.36 L 102.05,72.40" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 83.12,58.36 L 113.38,50.31" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 96.76,41.77 L 113.38,50.31" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+<path d="M 96.76,41.77 L 127.76,40.84" stroke-width="4.5" stroke-dasharray="7 5.5"/>
+</g>
+<g clip-path="url(#tyre)">
+<circle cx="81.14" cy="203.45" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="65.71" cy="193.46" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="53.54" cy="170.18" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="46.86" cy="137.80" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="46.86" cy="102.20" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="53.54" cy="69.82" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="65.71" cy="46.54" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="81.14" cy="36.55" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="96.76" cy="198.23" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="83.12" cy="181.64" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="73.81" cy="153.89" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="70.50" cy="120.00" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="73.81" cy="86.11" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="83.12" cy="58.36" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="96.76" cy="41.77" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="127.76" cy="199.16" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="113.38" cy="189.69" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="102.05" cy="167.60" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="95.82" cy="136.88" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="95.82" cy="103.12" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="102.05" cy="72.40" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="113.38" cy="50.31" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+<circle cx="127.76" cy="40.84" r="3.8" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="2.4"/>
+</g>
+<ellipse cx="134.0" cy="120.0" rx="35.0" ry="79.0" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="4.5"/>
+<ellipse cx="134.0" cy="120.0" rx="24" ry="56" fill="#FFFFFF" stroke="#0C0C0E" stroke-width="4"/>
+<ellipse cx="134.0" cy="120.0" rx="6.5" ry="24" fill="#0C0C0E"/>
+</svg>
