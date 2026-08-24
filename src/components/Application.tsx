@@ -39,6 +39,7 @@ const Post19 = React.lazy(() => import('../content/post19.mdx'));
 const Post20 = React.lazy(() => import('../content/post20.mdx'));
 const Post21 = React.lazy(() => import('../content/post21.mdx'));
 const Post22 = React.lazy(() => import('../content/post22.mdx'));
+const Post23 = React.lazy(() => import('../content/post23.mdx'));
 
 // import { icons } from './Icons';
 
@@ -228,6 +229,9 @@ const Application: React.FC = () => {
                 </Suspense>
                 <Suspense fallback={<LoadingPost />}>
                   <Post22 />
+                </Suspense>
+                <Suspense fallback={<LoadingPost />}>
+                  <Post23 />
                 </Suspense>
               </MDXProvider>
             </ReferenceProvider>
