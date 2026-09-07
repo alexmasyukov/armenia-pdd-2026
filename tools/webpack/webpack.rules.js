@@ -24,7 +24,15 @@ module.exports = [
     use: [
       { loader: inDev() ? 'style-loader' : MiniCssExtractPlugin.loader },
       { loader: 'css-loader' },
-      { loader: 'sass-loader' },
+      {
+        loader: 'sass-loader',
+        options: {
+          sassOptions: {
+            quietDeps: true,
+            silenceDeprecations: ['legacy-js-api', 'import'],
+          },
+        },
+      },
     ],
   },
   {
