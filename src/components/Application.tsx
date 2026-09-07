@@ -7,6 +7,7 @@ import { ThemeProvider } from 'styled-components';
 import { dark, light, Theme } from './../theme/theme';
 import H1 from './MDXComponents/H1';
 import AppSettingsPanel from './AppSettingsPanel/AppSettingsPanel';
+import NumericSummary from './NumericSummary/NumericSummary';
 import { AppSettingsProvider, UpdateFortSizeFunc } from '../context/AppSettings';
 import { AppSettingsStore } from '../services/AppSettingsStore';
 import { changeThemeBodyClass } from '../services/themeUtils';
@@ -134,6 +135,8 @@ const Application: React.FC = () => {
         </div>
         {activePage === Page.TrafficRules && (
           <div className='container'>
+            <NumericSummary />
+
             <ReferenceProvider>
               <MDXProvider components={components}>
                 <Suspense fallback={<LoadingPost />}>

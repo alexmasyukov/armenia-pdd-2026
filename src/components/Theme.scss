@@ -46,6 +46,9 @@ body.light-theme {
   --button-hover-bgcolor: #e8f0fb;
   --button-active-bgcolor: #dbe7f7;
 
+  --summary-header-bg: #f5f7fa;
+  --summary-value: #b3261e;
+
   --theme-btn-bg: #e8f0fb;
   --theme-btn-color: var(--txt);
   --theme-btn-hover-bg: var(--app-accent-color);
@@ -87,6 +90,9 @@ body.dark-theme {
   --button-shadow-color: #00000078;
   --button-hover-bgcolor: hsl(0, 0%, 18%);
   --button-active-bgcolor: hsl(0deg 0% 12%);
+
+  --summary-header-bg: #1a1a1a;
+  --summary-value: #ffb4a8;
 
   --theme-btn-bg: #2e2e2e;
   --theme-btn-color: var(--txt);
