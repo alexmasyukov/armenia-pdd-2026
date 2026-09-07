@@ -62,7 +62,7 @@ const components: MDXComponents = {
 };
 
 const Application: React.FC = () => {
-  const [styledTheme, setStyledTheme] = useState(light);
+  const [styledTheme, setStyledTheme] = useState(dark);
   const [activePage, setActivePage] = useState<Page>(Page.TrafficRules);
 
   /**

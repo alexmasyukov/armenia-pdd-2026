@@ -9,7 +9,6 @@
   --scroll-width: 10px;
 }
 
-body,
 body.light-theme {
   --app-accent-color: #2f77ca;
   --app-bgcolor: #ffffff;
@@ -55,6 +54,7 @@ body.light-theme {
   --theme-btn-hover-color: #fff;
 }
 
+body,
 body.dark-theme {
   --app-accent-color: #4789ca;
   --app-bgcolor: #121212;

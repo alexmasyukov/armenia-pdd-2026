@@ -5,7 +5,7 @@ export class AppSettingsStore {
   private static appSettingsKey = 'app-settings';
   private static initialAppSettings: AppSettings = {
     lang: 'ru',
-    theme: 'light',
+    theme: 'dark',
     fontSize: light.fontSize,
   };
 
