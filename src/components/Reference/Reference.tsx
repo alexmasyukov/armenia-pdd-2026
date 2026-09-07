@@ -42,8 +42,8 @@ export default function Reference({ is }: Props) {
       <span
         id={is}
         style={{
-          background: '#b9d7f1',
-          color: '#000',
+          background: 'var(--reference-bg)',
+          color: 'var(--reference-color)',
           padding: '3px',
         }}
       >
@@ -51,7 +51,7 @@ export default function Reference({ is }: Props) {
           onClick={handleClick}
           href={`#${from}`}
           style={{
-            color: '#000',
+            color: 'var(--reference-color)',
             textDecoration: 'underline',
             cursor: 'pointer',
           }}
@@ -67,8 +67,8 @@ export default function Reference({ is }: Props) {
       <span
         id={is}
         style={{
-          background: '#b9d7f1',
-          color: '#000',
+          background: 'var(--reference-bg)',
+          color: 'var(--reference-color)',
           padding: '3px',
         }}
       >

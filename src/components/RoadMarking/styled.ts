@@ -81,7 +81,7 @@ export const Group = styled.div`
   opacity: 0.7;
   margin-top: 5px;
   padding-top: 5px;
-  border-top: 1px solid #555;
+  border-top: 1px solid var(--tooltip-group-border);
 
   b {
     display: block;

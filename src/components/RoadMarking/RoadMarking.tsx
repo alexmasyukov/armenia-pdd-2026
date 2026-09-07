@@ -76,7 +76,7 @@ export default function RoadMarking({ children, n: number, to: toNumber }: Props
     <>
       <a
         href={`#${number}`}
-        style={{ color: '#184770', textDecoration: 'none' }}
+        style={{ color: 'var(--marking-link)', textDecoration: 'none' }}
         ref={setReferenceElement}
         onMouseEnter={() => setShow(true)}
         onMouseLeave={() => setShow(false)}

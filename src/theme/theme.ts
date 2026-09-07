@@ -16,7 +16,7 @@ export const light: DefaultTheme = {
   ...common,
   colors: {
     background: '#fff',
-    text: '#000',
+    text: '#181818',
     tooltip: '#444',
     tooltipText: '#fff',
   },
@@ -26,10 +26,10 @@ export const dark: DefaultTheme = {
   name: 'dark',
   ...common,
   colors: {
-    background: '#202124;',
-    text: '#fff',
+    background: '#121212',
+    text: '#e0e0e0',
     tooltip: '#222831',
-    tooltipText: '#fff',
+    tooltipText: '#e2e2e2',
   },
 };
 

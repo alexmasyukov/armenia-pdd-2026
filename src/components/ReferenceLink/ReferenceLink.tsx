@@ -39,7 +39,7 @@ export default function ReferenceLink({ from, to, children }: Props) {
       href={`#${to}`}
       onClick={handleClick}
       style={{
-        color: '#f6ba98',
+        color: 'var(--reference-link)',
         textDecoration: 'underline',
         cursor: 'pointer',
       }}

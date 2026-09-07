@@ -73,7 +73,7 @@ export default function RoadSign({ children, n: number, to: toNumber }: Props) {
     <>
       <a
         href={`#${number}`}
-        style={{ color: '#1c4b75', textDecoration: 'none' }}
+        style={{ color: 'var(--sign-link)', textDecoration: 'none' }}
         ref={setReferenceElement}
         onMouseEnter={() => setShow(true)}
         onMouseLeave={() => setShow(false)}

@@ -5,8 +5,10 @@ export type UpdateFortSizeFunc = (key: keyof AppSettings['fontSize'], direction:
 export type setThemeFunc = (theme: AppSettings['theme']) => void;
 
 export interface AppSettingsContext {
+  theme: AppSettings['theme'];
   updateFontSize: UpdateFortSizeFunc;
   setTheme: setThemeFunc;
+  toggleTheme: () => void;
 }
 
 interface AppSettingsContextProps extends AppSettingsContext {
