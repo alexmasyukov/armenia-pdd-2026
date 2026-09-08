@@ -16,8 +16,12 @@ export type SummaryRow = {
 
 export type SummarySection = {
   title: string;
+  /** id страницы с вопросами на pdd-armenia: /theory/questions/<slug> */
+  slug: string;
   rows: SummaryRow[];
 };
+
+export const QUESTIONS_BASE_URL = 'https://pdd-armenia.vercel.app/theory/questions';
 
 /**
  * Числовые нормы из текста ПДД Армении, сгруппированные по темам.
@@ -26,6 +30,7 @@ export type SummarySection = {
 export const numericSummary: SummarySection[] = [
   {
     title: 'Скорость',
+    slug: 'speed',
     rows: [
       { value: '110 км/ч', what: 'Максимум, который знак [[3.24]] может разрешить вне населённого пункта', ref: { label: 'п. 70', to: '70' } },
       { value: '110 км/ч', what: 'На автомагистрали [[5.1]]: легковые и грузовые до 3,5 т', ref: { label: 'п. 69', to: '69' } },
@@ -50,6 +55,7 @@ export const numericSummary: SummarySection[] = [
   },
   {
     title: 'Остановка и стоянка',
+    slug: 'stopping-and-parking',
     rows: [
       { value: '3 м', what: 'Минимум между остановившимся ТС и сплошной линией / разделительной полосой / краем проезжей части', ref: { label: 'п. 84', to: '84' } },
       { value: '5 м', what: 'Остановка запрещена ближе перед пешеходным переходом', ref: { label: 'п. 84', to: '84' } },
@@ -63,6 +69,7 @@ export const numericSummary: SummarySection[] = [
   },
   {
     title: 'Расстояния и видимость',
+    slug: 'distances-and-visibility',
     rows: [
       { value: '15 м', what: 'Знак аварийной остановки: минимум от ТС в населённом пункте', ref: { label: 'п. 23', to: '23' } },
       { value: '30 м', what: 'Знак аварийной остановки: минимум от ТС вне населённого пункта', ref: { label: 'п. 23', to: '23' } },
@@ -77,6 +84,7 @@ export const numericSummary: SummarySection[] = [
   },
   {
     title: 'Установка знаков',
+    slug: 'sign-placement',
     rows: [
       { value: '150–300 м', what: 'Предупреждающие знаки вне населённых пунктов: до начала опасного участка' },
       { value: '50–100 м', what: 'Предупреждающие знаки в населённых пунктах: до начала опасного участка' },
@@ -95,6 +103,7 @@ export const numericSummary: SummarySection[] = [
   },
   {
     title: 'Буксировка',
+    slug: 'towing',
     rows: [
       { value: '4–6 м', what: 'Расстояние между ТС на гибкой сцепке', ref: { label: 'п. 140', to: '140' } },
       { value: '4 м', what: 'Максимум на жёсткой сцепке', ref: { label: 'п. 140', to: '140' } },
@@ -105,6 +114,7 @@ export const numericSummary: SummarySection[] = [
   },
   {
     title: 'Груз и габариты',
+    slug: 'cargo-and-dimensions',
     rows: [
       { value: '1 м', what: 'Груз выступает спереди или сзади больше этого: знак «Крупногабаритный груз»', ref: { label: 'п. 162', to: '162' } },
       { value: '0,4 м', what: 'Груз выступает сбоку больше этого от габаритного огня: знак «Крупногабаритный груз»', ref: { label: 'п. 162', to: '162' } },
@@ -117,6 +127,7 @@ export const numericSummary: SummarySection[] = [
   },
   {
     title: 'Люди и возраст',
+    slug: 'people-and-age',
     rows: [
       { value: '16 лет', what: 'Минимальный возраст обучаемого вождению', ref: { label: 'п. 148', to: '148' } },
       { value: 'до 7 лет', what: 'Дети в легковом авто и кабине грузовика: только детское удерживающее устройство', ref: { label: 'п. 159', to: '159' } },
@@ -129,6 +140,7 @@ export const numericSummary: SummarySection[] = [
   },
   {
     title: 'Шины и техническое состояние',
+    slug: 'tires-and-technical',
     rows: [
       { value: '1,6 мм', what: 'Минимальная высота протектора: легковые', ref: { label: 'гл. 22, п. 4', to: 'ch22-4' } },
       { value: '2,0 мм', what: 'Минимальная высота протектора: автобусы', ref: { label: 'гл. 22, п. 4', to: 'ch22-4' } },
@@ -146,6 +158,7 @@ export const numericSummary: SummarySection[] = [
   },
   {
     title: 'Опознавательные знаки ТС',
+    slug: 'vehicle-marks',
     rows: [
       { value: '150–300 мм', what: '«Автопоезд»: расстояние между тремя оранжевыми фонарями', ref: { label: 'гл. 23', to: 'ch23' } },
       { value: '≥ 160 мм', what: '«Ограничение скорости»: диаметр, кайма 1/10 диаметра', ref: { label: 'гл. 23', to: 'ch23' } },

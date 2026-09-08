@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { numericSummary } from '../../data/numericSummary';
+import { numericSummary, QUESTIONS_BASE_URL } from '../../data/numericSummary';
 import RoadSign from '../RoadSign/RoadSign';
 import RoadMarking from '../RoadMarking/RoadMarking';
 import ReferenceLink from '../ReferenceLink/ReferenceLink';
@@ -53,9 +53,19 @@ export default function NumericSummary() {
 
       {open && (
         <div className='numeric-summary__grid'>
-          {numericSummary.map(({ title, rows }) => (
+          {numericSummary.map(({ title, slug, rows }) => (
             <div className='numeric-summary__section' key={title}>
-              <h3>{title}</h3>
+              <h3>
+                {title}
+                <a
+                  className='numeric-summary__questions'
+                  href={`${QUESTIONS_BASE_URL}/${slug}`}
+                  target='_blank'
+                  rel='noreferrer'
+                >
+                  вопросы
+                </a>
+              </h3>
               <table>
                 <tbody>
                   {rows.map(({ value, what, ref }, i) => (
