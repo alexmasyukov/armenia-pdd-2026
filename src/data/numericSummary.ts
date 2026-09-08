@@ -21,7 +21,7 @@ export type SummarySection = {
   rows: SummaryRow[];
 };
 
-export const QUESTIONS_BASE_URL = 'https://pdd-armenia.vercel.app/theory/questions';
+export const QUESTIONS_BASE_URL = 'http://localhost:3005/theory/questions';
 
 /**
  * Числовые нормы из текста ПДД Армении, сгруппированные по темам.
