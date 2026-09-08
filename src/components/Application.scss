@@ -257,7 +257,20 @@ button {
   &__ref {
     margin-left: 6px;
     font-size: 11px;
-    color: var(--txt-muted);
     white-space: nowrap;
+
+    a {
+      color: var(--txt-muted) !important;
+      text-decoration: none !important;
+
+      &:hover {
+        color: var(--link) !important;
+        text-decoration: underline !important;
+      }
+    }
+  }
+
+  &__section img {
+    height: 22px !important;
   }
 }

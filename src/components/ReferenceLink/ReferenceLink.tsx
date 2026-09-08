@@ -16,16 +16,10 @@ export default function ReferenceLink({ from, to, children }: Props) {
     setTimeout(() => {
       const targetElement = document.querySelector(`span[id="${to}"]`) as HTMLDivElement | null;
 
-      console.log(targetElement);
-      console.log(targetElement?.offsetTop);
+      if (!targetElement) return;
 
-      if (!targetElement || !targetElement?.offsetTop) return;
-
-      window.scrollTo({
-        top: targetElement.offsetTop,
-        left: 0,
-        behavior: 'smooth',
-      });
+      // Без smooth: при включённом «уменьшить движение» Chrome игнорирует плавный scrollTo
+      targetElement.scrollIntoView({ block: 'start' });
     }, 300);
 
     setReference({

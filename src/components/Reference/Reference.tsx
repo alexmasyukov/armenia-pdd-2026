@@ -11,8 +11,6 @@ export default function Reference({ is }: Props) {
     reference: { from, to },
   } = useReference();
 
-  console.log('to-is', to, ' / ', is);
-
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     e.preventDefault();
 
@@ -24,16 +22,10 @@ export default function Reference({ is }: Props) {
     setTimeout(() => {
       const targetElement = document.querySelector(`span[id="${from}"]`) as HTMLDivElement | null;
 
-      console.log(targetElement);
-      console.log(targetElement?.offsetTop);
+      if (!targetElement) return;
 
-      if (!targetElement || !targetElement?.offsetTop) return;
-
-      window.scrollTo({
-        top: targetElement.offsetTop,
-        left: 0,
-        behavior: 'smooth',
-      });
+      // Без smooth: при включённом «уменьшить движение» Chrome игнорирует плавный scrollTo
+      targetElement.scrollIntoView({ block: 'start' });
     }, 300);
   };
 
@@ -56,7 +48,7 @@ export default function Reference({ is }: Props) {
             cursor: 'pointer',
           }}
         >
-          Назад к ПДД-{from}
+          {from === 'summary' ? 'Назад к шпаргалке' : `Назад к ПДД-${from}`}
         </a>
       </span>
     );

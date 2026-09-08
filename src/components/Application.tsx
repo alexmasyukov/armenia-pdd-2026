@@ -135,9 +135,9 @@ const Application: React.FC = () => {
         </div>
         {activePage === Page.TrafficRules && (
           <div className='container'>
-            <NumericSummary />
-
             <ReferenceProvider>
+              <NumericSummary />
+
               <MDXProvider components={components}>
                 <Suspense fallback={<LoadingPost />}>
                   <Post1 />
