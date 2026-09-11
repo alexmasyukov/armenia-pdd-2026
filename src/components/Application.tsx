@@ -8,6 +8,9 @@ import { dark, light, Theme } from './../theme/theme';
 import H1 from './MDXComponents/H1';
 import AppSettingsPanel from './AppSettingsPanel/AppSettingsPanel';
 import NumericSummary from './NumericSummary/NumericSummary';
+import Konspekt from './Konspekt/Konspekt';
+import { Page } from '../pages/pages';
+import { PageProvider } from '../context/PageContext';
 import { AppSettingsProvider, UpdateFortSizeFunc } from '../context/AppSettings';
 import { AppSettingsStore } from '../services/AppSettingsStore';
 import { changeThemeBodyClass } from '../services/themeUtils';
@@ -48,12 +51,6 @@ const Post23 = React.lazy(() => import('../content/post23.mdx'));
 const LoadingPost = () => {
   return <div />;
 };
-
-enum Page {
-  RoadSigns = 'roadSigns',
-  RoadMarkings = 'roadMarkings',
-  TrafficRules = 'trafficRules',
-}
 
 const components: MDXComponents = {
   h1: H1,
@@ -120,111 +117,121 @@ const Application: React.FC = () => {
       <AppSettingsProvider {...{ theme: styledTheme.name, updateFontSize, setTheme, toggleTheme }}>
         <AppSettingsPanel />
 
-        <div className='container'>
-          <div className='row'>
-            <div className='col'>
-              <button onClick={() => setActivePage(Page.TrafficRules)}>Правила дорожного движения</button>
+        <PageProvider activePage={activePage} setActivePage={setActivePage}>
+          <ReferenceProvider>
+            <div className='container'>
+              <div className='row'>
+                <div className='col'>
+                  <button onClick={() => setActivePage(Page.TrafficRules)}>Правила дорожного движения</button>
+                </div>
+                <div className='col'>
+                  <button onClick={() => setActivePage(Page.Konspekt)}>Конспект</button>
+                </div>
+                <div className='col'>
+                  <button onClick={() => setActivePage(Page.RoadSigns)}>Дорожные знаки</button>
+                </div>
+                <div className='col'>
+                  <button onClick={() => setActivePage(Page.RoadMarkings)}>Дорожная разметка</button>
+                </div>
+              </div>
             </div>
-            <div className='col'>
-              <button onClick={() => setActivePage(Page.RoadSigns)}>Дорожные знаки</button>
-            </div>
-            <div className='col'>
-              <button onClick={() => setActivePage(Page.RoadMarkings)}>Дорожная разметка</button>
-            </div>
-          </div>
-        </div>
-        {activePage === Page.TrafficRules && (
-          <div className='container'>
-            <ReferenceProvider>
-              <NumericSummary />
+            {activePage === Page.TrafficRules && (
+              <div className='container'>
+                <NumericSummary />
 
-              <MDXProvider components={components}>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post1 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post2 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post3 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post4 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post5 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post6 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post7 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post8 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post9 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post10 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post11 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post12 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post13 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post14 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post15 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post16 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post17 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post18 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post19 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post20 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post21 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post22 />
-                </Suspense>
-                <Suspense fallback={<LoadingPost />}>
-                  <Post23 />
-                </Suspense>
-              </MDXProvider>
-            </ReferenceProvider>
-          </div>
-        )}
+                <MDXProvider components={components}>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post1 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post2 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post3 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post4 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post5 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post6 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post7 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post8 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post9 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post10 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post11 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post12 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post13 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post14 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post15 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post16 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post17 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post18 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post19 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post20 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post21 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post22 />
+                  </Suspense>
+                  <Suspense fallback={<LoadingPost />}>
+                    <Post23 />
+                  </Suspense>
+                </MDXProvider>
+              </div>
+            )}
 
-        {activePage === Page.RoadMarkings && (
-          <Suspense fallback={<LoadingPost />}>
-            <RoadMarkingsPage />
-          </Suspense>
-        )}
+            {activePage === Page.Konspekt && (
+              <div className='container'>
+                <Konspekt />
+              </div>
+            )}
 
-        {activePage === Page.RoadSigns && (
-          <Suspense fallback={<LoadingPost />}>
-            <RoadSignsPage />
-          </Suspense>
-        )}
+            {activePage === Page.RoadMarkings && (
+              <Suspense fallback={<LoadingPost />}>
+                <RoadMarkingsPage />
+              </Suspense>
+            )}
 
+            {activePage === Page.RoadSigns && (
+              <Suspense fallback={<LoadingPost />}>
+                <RoadSignsPage />
+              </Suspense>
+            )}
+          </ReferenceProvider>
+        </PageProvider>
       </AppSettingsProvider>
     </ThemeProvider>
   );

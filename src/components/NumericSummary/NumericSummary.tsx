@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { numericSummary, QUESTIONS_BASE_URL } from '../../data/numericSummary';
-import RoadSign from '../RoadSign/RoadSign';
-import RoadMarking from '../RoadMarking/RoadMarking';
+import { renderTokens } from '../../helpers/renderTokens';
 import ReferenceLink from '../ReferenceLink/ReferenceLink';
 
 export const SUMMARY_ANCHOR = 'summary';
@@ -15,19 +14,6 @@ const readOpen = () => {
     return true;
   }
 };
-
-/**
- * Разворачивает вставки [[3.24]] (знак) и [[m:1.17]] (разметка) в компоненты,
- * которые используются в тексте Правил.
- */
-const renderWhat = (what: string) =>
-  what.split(/(\[\[[^\]]+\]\])/).map((part, i) => {
-    const match = part.match(/^\[\[(m:)?([^\]]+)\]\]$/);
-    if (!match) return part;
-
-    const [, isMarking, num] = match;
-    return isMarking ? <RoadMarking key={i} n={num} /> : <RoadSign key={i} n={num} />;
-  });
 
 export default function NumericSummary() {
   const [open, setOpen] = useState(readOpen);
@@ -72,7 +58,7 @@ export default function NumericSummary() {
                     <tr key={i}>
                       <td className='numeric-summary__value'>{value}</td>
                       <td>
-                        {renderWhat(what)}
+                        {renderTokens(what)}
                         {ref && (
                           <span className='numeric-summary__ref'>
                             <ReferenceLink from={SUMMARY_ANCHOR} to={ref.to}>

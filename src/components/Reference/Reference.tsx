@@ -1,5 +1,12 @@
 import React from 'react';
 import { useReference } from '../../context/ReferenceContext';
+import { usePage } from '../../context/PageContext';
+import { scrollToAnchor } from '../../helpers/scrollToAnchor';
+
+const BACK_LABELS: Record<string, string> = {
+  summary: 'Назад к шпаргалке',
+  konspekt: 'Назад к конспекту',
+};
 
 type Props = {
   is: string;
@@ -8,25 +15,16 @@ type Props = {
 export default function Reference({ is }: Props) {
   const {
     setReference,
-    reference: { from, to },
+    reference: { from, to, fromPage },
   } = useReference();
+  const { setActivePage } = usePage();
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
     e.preventDefault();
 
-    setReference({
-      from,
-      to: '',
-    });
-
-    setTimeout(() => {
-      const targetElement = document.querySelector(`span[id="${from}"]`) as HTMLDivElement | null;
-
-      if (!targetElement) return;
-
-      // Без smooth: при включённом «уменьшить движение» Chrome игнорирует плавный scrollTo
-      targetElement.scrollIntoView({ block: 'start' });
-    }, 300);
+    setReference({ from, to: '' });
+    if (fromPage) setActivePage(fromPage);
+    setTimeout(() => scrollToAnchor(from), 50);
   };
 
   if (to === is) {
@@ -48,7 +46,7 @@ export default function Reference({ is }: Props) {
             cursor: 'pointer',
           }}
         >
-          {from === 'summary' ? 'Назад к шпаргалке' : `Назад к ПДД-${from}`}
+          {BACK_LABELS[from] ?? `Назад к ПДД-${from}`}
         </a>
       </span>
     );

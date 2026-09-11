@@ -1,8 +1,11 @@
 import React, { createContext, useContext, useState } from 'react';
+import { Page } from '../pages/pages';
 
 export interface ReferenceContextState {
   from: string;
   to: string;
+  /** Вкладка, на которой находится якорь from (если не текущая) */
+  fromPage?: Page;
 }
 
 type SetReferenceFunc = (reference: ReferenceContextState) => void;
@@ -26,18 +29,11 @@ export const ReferenceProvider = ({ children }: ReferenceProviderProps) => {
     to: '',
   });
 
-  const setReference: SetReferenceFunc = ({ from, to }) => {
-    setState({
-      from,
-      to,
-    });
-  };
-
   return (
     <ReferenceContext.Provider
       value={{
         reference: state,
-        setReference,
+        setReference: setState,
       }}
     >
       {children}
