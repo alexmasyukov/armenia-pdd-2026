@@ -71,7 +71,6 @@ hr {
   opacity: 1;
 }
 
-
 b {
   font-weight: 500;
 }
@@ -287,7 +286,7 @@ button {
 }
 
 .konspekt {
-  max-width: 1200px;
+  max-width: 1180px;
 
   &__intro {
     color: var(--txt-muted);
@@ -298,59 +297,77 @@ button {
   &__toc {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 10px;
-    margin-bottom: 24px;
+    gap: 6px 8px;
+    margin-bottom: 20px;
     font-size: 13px;
 
     a {
       padding: 3px 10px;
+      border: 1px solid var(--hr);
       border-radius: 14px;
       background: var(--summary-header-bg);
       color: var(--txt);
       text-decoration: none;
 
       &:hover {
+        border-color: transparent;
         background: var(--app-accent-color);
         color: #fff;
       }
     }
   }
 
-  &__section {
-    border: 1px solid var(--hr);
-    border-radius: 8px;
-    margin-bottom: 20px;
+  /** Раздел оформлен как слайд: тёмная шапка и карточки на светлом поле */
+  &__slide {
+    margin-bottom: 18px;
+    border-radius: 10px;
     overflow: hidden;
+    box-shadow: var(--konspekt-card-shadow);
+  }
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 12px;
+    padding: 11px 20px;
+    background: var(--konspekt-bar-bg);
 
     h2 {
       margin: 0;
-      padding: 10px 16px;
-      font-size: 20px;
-      font-weight: 500;
-      background: var(--summary-header-bg);
-      border-bottom: 1px solid var(--hr);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--konspekt-bar-color);
     }
   }
 
-  &__blocks {
+  &__note {
+    font-size: 13.5px;
+    color: var(--konspekt-note);
+  }
+
+  &__canvas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    align-items: start;
+    gap: 14px;
+    padding: 14px;
+    background: var(--konspekt-canvas);
   }
 
-  &__block {
-    padding: 12px 16px 14px;
+  &__card {
+    padding: 12px 16px 13px;
+    border-radius: 8px;
+    background: var(--konspekt-card-bg);
+    box-shadow: var(--konspekt-card-shadow);
     font-size: 14px;
-    border-right: 1px solid var(--hr);
-
-    &:last-child {
-      border-right: none;
-    }
 
     h3 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--link);
+      margin: 0 0 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--txt);
     }
 
     ul {
@@ -361,24 +378,20 @@ button {
 
     img {
       height: 22px !important;
+      vertical-align: -5px;
     }
   }
 
   &__item {
     display: flex;
-    gap: 10px;
-    padding: 5px 0;
-    border-bottom: 1px solid var(--hr);
-    line-height: 1.35;
-
-    &:last-child {
-      border-bottom: none;
-    }
+    gap: 8px;
+    padding: 3px 0;
+    line-height: 1.4;
 
     &::before {
-      content: '■';
-      font-size: 8px;
-      line-height: 19px;
+      content: '\25a0';
+      font-size: 9px;
+      line-height: 18px;
       color: var(--txt-muted);
       flex-shrink: 0;
     }
@@ -390,10 +403,15 @@ button {
 
   &__value {
     flex-shrink: 0;
-    min-width: 72px;
-    font-weight: 600;
+    min-width: 68px;
+    font-weight: 700;
     color: var(--summary-value);
     white-space: nowrap;
+  }
+
+  &__lead {
+    font-weight: 700;
+    color: var(--konspekt-lead);
   }
 
   &__text {
@@ -414,6 +432,26 @@ button {
         color: var(--link) !important;
         text-decoration: underline !important;
       }
+    }
+  }
+
+  @media (max-width: 700px) {
+    &__bar {
+      padding: 9px 14px;
+
+      h2 {
+        font-size: 17px;
+      }
+    }
+
+    &__canvas {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    &__card {
+      padding: 10px 12px 11px;
     }
   }
 }

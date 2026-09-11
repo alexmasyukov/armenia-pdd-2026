@@ -20,6 +20,8 @@ export type KonspektBlock = {
 export type KonspektSection = {
   id: string;
   title: string;
+  /** Подзаголовок в шапке раздела: главная мысль одной строкой */
+  note?: string;
   blocks: KonspektBlock[];
 };
 
@@ -28,6 +30,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'intersections',
     title: 'Проезд перекрёстков',
+    note: 'Сначала смотрим, есть ли светофор или регулировщик',
     blocks: [
       {
         title: 'Есть светофор (регулируемый)',
@@ -141,6 +144,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'traffic-lights',
     title: 'Светофор',
+    note: 'Жёлтый — стоп, если можно остановиться без резкого торможения',
     blocks: [
       {
         title: 'Круглые сигналы',
@@ -240,6 +244,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'traffic-controller',
     title: 'Регулировщик',
+    note: 'Регулировщик главнее светофора, знаков и разметки',
     blocks: [
       {
         title: 'Положения рук',
@@ -309,6 +314,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'crosswalks',
     title: 'Пешеходные переходы и остановки маршрутных ТС',
+    note: 'Пешеходу на переходе уступаем всегда',
     blocks: [
       {
         title: 'Пешеходные переходы',
@@ -371,6 +377,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'public-transport',
     title: 'Маршрутные ТС и трамвай',
+    note: 'При равных условиях трамвай едет первым',
     blocks: [
       {
         title: 'Трамвай',
@@ -443,6 +450,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'special-signals',
     title: 'Спецсигналы',
+    note: 'Синий маячок вместе с сиреной — уступают все',
     blocks: [
       {
         title: 'Синий и красный маячки',
@@ -528,6 +536,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'speed',
     title: 'Скорость',
+    note: 'В населённом пункте 60, дальше — по типу ТС и дороге',
     blocks: [
       {
         title: 'Максимум',
@@ -619,6 +628,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'overtaking',
     title: 'Обгон',
+    note: 'Убедись, что встречная свободна и тебя самого не обгоняют',
     blocks: [
       {
         title: 'Разрешён / особенности',
@@ -688,6 +698,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'stopping-and-parking',
     title: 'Остановка и стоянка',
+    note: 'Остановка — до 5 минут, стоянка — дольше',
     blocks: [
       {
         title: 'Где разрешено',
@@ -791,6 +802,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'hazard-lights',
     title: 'Аварийная сигнализация и знак аварийной остановки',
+    note: 'Аварийка и знак аварийной остановки работают в паре',
     blocks: [
       {
         title: 'Аварийка включается',
@@ -843,6 +855,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'maneuvering',
     title: 'Маневрирование',
+    note: 'Уступает тот, кто начинает движение, перестраивается или сдаёт назад',
     blocks: [
       {
         title: 'Разворот запрещён',
@@ -930,6 +943,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'road-position',
     title: 'Расположение на дороге',
+    note: 'Держись правее: левые полосы — для обгона и поворота налево',
     blocks: [
       {
         title: 'Полосы',
@@ -1049,6 +1063,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'motorway',
     title: 'Автомагистраль',
+    note: 'Знак 5.1: до 110 км/ч, без разворотов, заднего хода и остановок',
     blocks: [
       {
         title: 'Запрещено',
@@ -1096,6 +1111,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'residential-zone',
     title: 'Жилая зона',
+    note: 'Пешеход имеет преимущество, скорость не более 20 км/ч',
     blocks: [
       {
         title: 'Запрещено',
@@ -1133,6 +1149,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'railway-crossing',
     title: 'Железнодорожный переезд',
+    note: 'Поезд главнее всех',
     blocks: [
       {
         title: 'Где остановиться',
@@ -1237,6 +1254,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'lights-and-signals',
     title: 'Световые приборы и сигналы',
+    note: 'В темноте, в тоннеле и при плохой видимости фары включены всегда',
     blocks: [
       {
         title: 'Когда какой свет',
@@ -1342,6 +1360,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'towing',
     title: 'Буксировка',
+    note: 'У гибкой и жёсткой сцепки правила разные',
     blocks: [
       {
         title: 'Числа',
@@ -1417,6 +1436,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'passengers-and-children',
     title: 'Перевозка людей и дети',
+    note: 'Дети, кузов, автобус и учебная езда',
     blocks: [
       {
         title: 'Дети',
@@ -1537,6 +1557,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'cargo',
     title: 'Груз и габариты',
+    note: 'Обозначение, габариты и спецразрешение',
     blocks: [
       {
         title: 'Обозначение груза',
@@ -1612,6 +1633,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'prohibited-operation',
     title: 'Запрещена эксплуатация',
+    note: 'Глава 22: с этими неисправностями эксплуатация запрещена',
     blocks: [
       {
         title: 'Руль и тормоза',
@@ -1762,6 +1784,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'vehicle-marks',
     title: 'Опознавательные знаки ТС',
+    note: 'Глава 23: что обязательно должно быть на кузове',
     blocks: [
       {
         title: 'Обязательные',
@@ -1855,6 +1878,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'sign-distances',
     title: 'Знаки: расстояния и зоны',
+    note: 'Расстояние установки и зона действия знаков',
     blocks: [
       {
         title: 'Установка предупреждающих',
@@ -1982,6 +2006,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'signs-general',
     title: 'Знаки и разметка: общее',
+    note: 'Временный знак сильнее постоянного, знак сильнее разметки',
     blocks: [
       {
         title: '',
@@ -2018,6 +2043,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'terms',
     title: 'Термины',
+    note: 'Формулировки из пункта 3 Правил',
     blocks: [
       {
         title: '',
@@ -2098,6 +2124,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'law-licenses',
     title: 'Закон РА: удостоверения и возраст',
+    note: 'Закон РА «Об обеспечении безопасности дорожного движения»',
     blocks: [
       {
         title: 'Возраст по категориям',
@@ -2144,6 +2171,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'law-definitions',
     title: 'Закон РА: определения',
+    note: 'Закон РА «Об обеспечении безопасности дорожного движения»',
     blocks: [
       {
         title: 'Транспортные средства и участники',
@@ -2285,6 +2313,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'law-duties',
     title: 'Закон РА: обязанности водителя',
+    note: 'Закон РА «Об обеспечении безопасности дорожного движения»',
     blocks: [
       {
         title: '',
@@ -2331,6 +2360,7 @@ export const konspekt: KonspektSection[] = [
   {
     id: 'first-aid',
     title: 'Первая помощь',
+    note: 'Сначала безопасность места, потом дыхание, потом кровотечение',
     blocks: [
       {
         title: 'Первые действия',

@@ -109,6 +109,8 @@ def main(paths):
     lines.append("export type KonspektSection = {")
     lines.append("  id: string;")
     lines.append("  title: string;")
+    lines.append("  /** Подзаголовок в шапке раздела: главная мысль одной строкой */")
+    lines.append("  note?: string;")
     lines.append("  blocks: KonspektBlock[];")
     lines.append("};")
     lines.append("")
@@ -125,6 +127,8 @@ def main(paths):
         lines.append("  {")
         lines.append(f"    id: {ts_str(sid)},")
         lines.append(f"    title: {ts_str(sec['title'])},")
+        if sec.get('note'):
+            lines.append(f"    note: {ts_str(sec['note'])},")
         lines.append("    blocks: [")
         for block in sec['blocks']:
             lines.append("      {")

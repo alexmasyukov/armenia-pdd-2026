@@ -6,6 +6,23 @@ import { Page } from '../../pages/pages';
 
 export const KONSPEKT_ANCHOR = 'konspekt';
 
+/** «Термин — расшифровка»: термин выделяем жирным, как в бумажных конспектах */
+const LEAD = /^([А-ЯЁA-Z0-9«][^—:;,[\]]{1,31}?) — /;
+
+const renderThesis = (text: string) => {
+  const lead = LEAD.exec(text);
+
+  if (!lead) return renderTokens(text);
+
+  return (
+    <>
+      <b className='konspekt__lead'>{lead[1]}</b>
+      {' — '}
+      {renderTokens(text.slice(lead[0].length))}
+    </>
+  );
+};
+
 /**
  * Ссылка на источник тезиса. Пункты Правил ведут на вкладку с текстом,
  * остальные источники (описания знаков, номера вопросов) показываются как текст.
@@ -23,7 +40,7 @@ const Item = ({ value, text, source }: KonspektItem) => (
   <li className={value ? 'konspekt__item konspekt__item--value' : 'konspekt__item'}>
     {value && <span className='konspekt__value'>{value}</span>}
     <span className='konspekt__text'>
-      {renderTokens(text)}
+      {renderThesis(text)}
       {source && (
         <span className='konspekt__ref'>
           <Ref {...source} />
@@ -39,7 +56,8 @@ export default function Konspekt() {
       <span id={KONSPEKT_ANCHOR} />
 
       <p className='konspekt__intro'>
-        Короткие тезисы для запоминания перед экзаменом. Каждый тезис ведёт на пункт Правил, из которого он взят.
+        Короткие тезисы для запоминания перед экзаменом. Каждый тезис ведёт на пункт Правил, из которого он
+        взят.
       </p>
 
       <nav className='konspekt__toc'>
@@ -50,20 +68,23 @@ export default function Konspekt() {
         ))}
       </nav>
 
-      {konspekt.map(({ id, title, blocks }) => (
-        <section className='konspekt__section' key={id} id={`k-${id}`}>
-          <h2>{title}</h2>
+      {konspekt.map(({ id, title, note, blocks }) => (
+        <section className='konspekt__slide' key={id} id={`k-${id}`}>
+          <header className='konspekt__bar'>
+            <h2>{title}</h2>
+            {note && <span className='konspekt__note'>{note}</span>}
+          </header>
 
-          <div className='konspekt__blocks'>
+          <div className='konspekt__canvas'>
             {blocks.map((block, bi) => (
-              <div className='konspekt__block' key={bi}>
+              <article className='konspekt__card' key={bi}>
                 {block.title && <h3>{block.title}</h3>}
                 <ul>
                   {block.items.map((item, i) => (
                     <Item key={i} {...item} />
                   ))}
                 </ul>
-              </div>
+              </article>
             ))}
           </div>
         </section>

@@ -48,6 +48,14 @@ body.light-theme {
   --summary-header-bg: #f5f7fa;
   --summary-value: #b3261e;
 
+  --konspekt-bar-bg: #23262a;
+  --konspekt-bar-color: #ffffff;
+  --konspekt-note: #b6bcc4;
+  --konspekt-canvas: #e8ebee;
+  --konspekt-card-bg: #ffffff;
+  --konspekt-card-shadow: 0 1px 3px rgb(0 0 0 / 14%);
+  --konspekt-lead: #101317;
+
   --theme-btn-bg: #e8f0fb;
   --theme-btn-color: var(--txt);
   --theme-btn-hover-bg: var(--app-accent-color);
@@ -93,6 +101,14 @@ body.dark-theme {
 
   --summary-header-bg: #1a1a1a;
   --summary-value: #ffb4a8;
+
+  --konspekt-bar-bg: #303640;
+  --konspekt-bar-color: #f1f3f5;
+  --konspekt-note: #a8b1bd;
+  --konspekt-canvas: #17191d;
+  --konspekt-card-bg: #212429;
+  --konspekt-card-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+  --konspekt-lead: #ffffff;
 
   --theme-btn-bg: #2e2e2e;
   --theme-btn-color: var(--txt);
